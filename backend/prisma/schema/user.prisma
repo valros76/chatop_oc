@@ -1,0 +1,17 @@
+model User{
+  id Int @id @default(autoincrement()) @db.UnsignedInt
+  username String @db.VarChar(255)
+  email String @unique @db.VarChar(750)
+  password String @db.MediumText
+  is_owner Boolean @default(false) @db.TinyInt
+  inscription_date DateTime @default(now()) @updatedAt @db.DateTime(0)
+  modification_date DateTime @default(now()) @updatedAt @db.DateTime(0)
+
+  // Relations
+  rentals Rental[]
+  messagesSent Message[] @relation("SentMessages")
+  messagesReceived Message[] @relation("ReceivedMessages")
+
+  // Real table name with @@map
+  @@map("users")
+}

@@ -1,0 +1,18 @@
+model Rental{
+  id Int @id @default(autoincrement()) @db.UnsignedInt
+  title String @db.VarChar(3500)
+  description String @db.Text
+  surface Int @default(1) @db.UnsignedInt
+  price Int @default(1) @db.UnsignedInt
+  payment_frequency String @default("mois") @db.VarChar(255)
+  img_location String @db.Text
+  add_date DateTime @default(now()) @db.DateTime(0)
+  modification_date DateTime @default(now()) @updatedAt @db.DateTime(0)
+
+  // Relations
+  owner_id Int @db.UnsignedInt
+  owner User @relation(fields: [owner_id], references: [id])
+
+  // Real table name with @@map
+  @@map("rentals")
+}

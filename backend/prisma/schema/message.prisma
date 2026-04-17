@@ -1,0 +1,16 @@
+model Message{
+  id Int @id @default(autoincrement()) @db.UnsignedInt
+  content String @db.Text
+  send_date DateTime @default(now()) @db.DateTime(0)
+  modification_date DateTime @default(now()) @updatedAt @db.DateTime(0)
+
+  // Relations
+  from_id Int @db.UnsignedInt
+  sender User @relation("SentMessages", fields: [from_id], references: [id])
+
+  to_id Int @db.UnsignedInt
+  receiver User @relation("ReceivedMessages", fields: [to_id], references: [id])
+
+  // Real table name with @@map
+  @@map("messages")
+}
